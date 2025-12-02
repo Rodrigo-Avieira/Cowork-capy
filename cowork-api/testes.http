@@ -1,0 +1,51 @@
+### 1. Criar um Usuário (Proprietário)
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Rodrigo Dev",
+  "email": "rodrigo@cowork.com",
+  "senha": "123",
+  "tipoPerfil": "PROPRIETARIO"
+}
+
+### 2. Listar Usuários (Para ver qual ID foi gerado - deve ser o ID 1)
+GET http://localhost:8080/api/usuarios
+
+### 3. Criar um Espaço (Usando o ID do proprietario criado acima)
+POST http://localhost:8080/api/espacos
+Content-Type: application/json
+
+{
+  "nome": "Coworking Tech Centro",
+  "descricao": "Espaço com internet fibra e café liberado",
+  "endereco": "Av. Central, 100",
+  "precoPorDia": 50.0,
+  "capacidadeMaxima": 10,
+  "proprietarioId": 1
+}
+
+### 4. Listar Espaços
+GET http://localhost:8080/api/espacos
+
+### 5. Criar Usuário Locatário (Cliente)
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Cliente",
+  "email": "maria@gmail.com",
+  "senha": "abc",
+  "tipoPerfil": "LOCATARIO"
+}
+
+### 6. Fazer uma Reserva (Maria ID 2 reservando Espaço ID 1)
+POST http://localhost:8080/api/reservas
+Content-Type: application/json
+
+{
+  "locatarioId": 2,
+  "espacoId": 1,
+  "dataInicio": "2025-12-10",
+  "dataFim": "2025-12-15"
+}
