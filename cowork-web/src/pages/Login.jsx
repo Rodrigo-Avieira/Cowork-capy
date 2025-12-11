@@ -1,15 +1,39 @@
 import { useState } from 'react';
-import './Login.css'; // Importando o estilo que criamos
-import logoImg from '../assets/logoCoworkLightMode.jpeg';
+import { useNavigate, Link } from 'react-router-dom'; // Importe useNavigate
+import api from '../services/api'; // Importe a API
+import './Login.css';
+import logoImg from '../assets/logoCoworkLightMode.jpeg'; 
 
 function Login() {
+  const navigate = useNavigate(); // Hook de navegação
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    console.log("Tentando logar com:", email, senha);
-    alert("Botão clicado! (Ainda vamos conectar no Backend)");
+
+    try {
+        // Bate no Java enviando email e senha
+        const response = await api.post('/usuarios/login', {
+            email: email,
+            senha: senha
+        });
+
+        // Se chegou aqui, o login deu certo!
+        const usuarioLogado = response.data;
+        
+        // Salva os dados do usuário no navegador (como um cookie, mas mais simples)
+        localStorage.setItem('user', JSON.stringify(usuarioLogado));
+
+        alert(`Bem-vindo de volta, ${usuarioLogado.nome}!`);
+        
+        // Redireciona para a Home
+        navigate('/home');
+
+    } catch (error) {
+        console.error(error);
+        alert("Email ou senha incorretos!");
+    }
   };
 
   return (

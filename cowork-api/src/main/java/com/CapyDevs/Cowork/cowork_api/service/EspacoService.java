@@ -27,9 +27,10 @@ public class EspacoService {
         // 2. Converter o DTO para a Entidade
         Espaco espaco = new Espaco();
         espaco.setNome(request.getNome());
+        espaco.setFotoUrl(request.getFotoUrl());
         espaco.setDescricao(request.getDescricao());
         espaco.setEndereco(request.getEndereco());
-        espaco.setPrecoPorDia(request.getPrecoPorDia());
+        espaco.setPrecoPorHora(request.getPrecoPorHora());
         espaco.setCapacidadeMaxima(request.getCapacidadeMaxima());
         espaco.setProprietario(proprietario);
 

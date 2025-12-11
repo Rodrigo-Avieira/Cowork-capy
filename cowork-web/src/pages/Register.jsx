@@ -59,7 +59,7 @@ function Register() {
               type="text"
               id="nome"
               className="input-field"
-              placeholder="Ex: Rodrigo Dev"
+              placeholder="Ex: CapyDevs"
               value={formData.nome}
               onChange={handleChange}
               required

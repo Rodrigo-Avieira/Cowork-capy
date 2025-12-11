@@ -1,0 +1,78 @@
+.payment-container {
+    padding: 20px;
+    padding-bottom: 100px;
+    background: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Indicador de Passos (Steps) */
+.steps-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.5;
+}
+
+.step.active {
+    opacity: 1;
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.step.active .step-circle {
+    background: #2ecc71; /* Verde */
+    color: white;
+}
+
+.step-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Cartões de Crédito */
+.payment-method-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.payment-method-card.selected {
+    border-color: #000;
+    background-color: #ffff;
+}
+
+.card-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+}
+
+.card-icon {
+    width: 40px;
+}

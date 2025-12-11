@@ -3,7 +3,7 @@ POST http://localhost:8080/api/usuarios
 Content-Type: application/json
 
 {
-  "nome": "Rodrigo Dev",
+  "nome": "Rodrigo",
   "email": "rodrigo@cowork.com",
   "senha": "123",
   "tipoPerfil": "PROPRIETARIO"
@@ -12,7 +12,7 @@ Content-Type: application/json
 ### 2. Listar Usuários (Para ver qual ID foi gerado - deve ser o ID 1)
 GET http://localhost:8080/api/usuarios
 
-### 3. Criar um Espaço (Usando o ID do proprietario criado acima)
+### 3. Criar um Espaço (Atualizado)
 POST http://localhost:8080/api/espacos
 Content-Type: application/json
 
@@ -20,7 +20,7 @@ Content-Type: application/json
   "nome": "Coworking Tech Centro",
   "descricao": "Espaço com internet fibra e café liberado",
   "endereco": "Av. Central, 100",
-  "precoPorDia": 50.0,
+  "precoPorHora": 50.0,
   "capacidadeMaxima": 10,
   "proprietarioId": 1
 }

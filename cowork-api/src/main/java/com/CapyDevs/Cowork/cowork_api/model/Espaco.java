@@ -24,6 +24,9 @@ public class Espaco {
     @Column(nullable = false, length = 255)
     private String nome;
 
+    @Column(length = 500) // Tamanho maior para caber links grandes
+    private String fotoUrl;
+
     @Column(columnDefinition = "TEXT") // Permite textos longos
     private String descricao;
 
@@ -31,7 +34,7 @@ public class Espaco {
     private String endereco;
 
     @Column(nullable = false)
-    private Double precoPorDia; // Preço do aluguel por dia
+    private Double precoPorHora; // preco Por Hora
 
     private Integer capacidadeMaxima;
 

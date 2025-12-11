@@ -1,0 +1,142 @@
+.app-container {
+    padding: 20px;
+    padding-bottom: 80px; /* Espaço para a navbar não cobrir o conteúdo */
+    font-family: 'Inter', sans-serif;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+/* Header e Busca */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    margin-right: 15px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+}
+
+.avatar-mini img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Tags de Filtro */
+.tags-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    scrollbar-width: none; /* Esconde scrollbar no Firefox */
+}
+.tags-scroll::-webkit-scrollbar { display: none; } /* Esconde no Chrome */
+
+.tag-pill {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.tag-pill.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+/* Títulos */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.section-title h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #000;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Grid de Cards Modernos */
+.cards-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Colunas */
+    gap: 15px;
+}
+
+/* Responsividade: 1 coluna se for tela muito pequena */
+@media (max-width: 400px) {
+    .cards-list { grid-template-columns: 1fr; }
+}
+
+/* Responsividade: Mais colunas se for PC */
+@media (min-width: 800px) {
+    .cards-list { grid-template-columns: repeat(3, 1fr); }
+    .app-container { max-width: 1000px; margin: 0 auto; }
+}
+
+.modern-card {
+    background: white; /* Garante fundo branco */
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Sombra suave */
+    display: flex;       /* Flexbox para organizar verticalmente */
+    flex-direction: column;
+    height: 100%;        /* Ocupa a altura toda da grid */
+    padding-bottom: 10px; /* Respiro extra no fundo */
+}
+
+.card-image-container {
+    height: 160px; /* Aumentei um pouquinho */
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-info {
+    padding: 12px; /* Mais espaço interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1; /* Faz o conteúdo ocupar o resto do espaço */
+}
+
+/* Ajuste no preço para refletir "/h" */
+.card-price span {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #666;
+    margin-left: 2px;
+}

@@ -3,6 +3,7 @@ package com.CapyDevs.Cowork.cowork_api.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "reservas")
@@ -24,10 +25,13 @@ public class Reserva {
     private Espaco espaco;
 
     @Column(nullable = false)
-    private LocalDate dataInicio;
+    private LocalDate dataReserva; // O dia específico
 
     @Column(nullable = false)
-    private LocalDate dataFim;
+    private LocalTime horaInicio; // Ex: 14:00
+
+    @Column(nullable = false)
+    private LocalTime horaFim;    // Ex: 16:00
 
     private String status; // Ex: "PENDENTE", "CONFIRMADA", "CANCELADA"
 }

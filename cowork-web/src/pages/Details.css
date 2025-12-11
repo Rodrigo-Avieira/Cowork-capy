@@ -1,0 +1,154 @@
+.details-container {
+    background-color: #fff;
+    min-height: 100vh;
+    padding-bottom: 100px; /* Espaço para o botão fixo não cobrir o texto */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Botão de Voltar (Bolinha branca flutuante) */
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Banner da Foto */
+.details-banner {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* O Cartão Branco que sobe */
+.details-content {
+    position: relative;
+    background: white;
+    border-radius: 30px 30px 0 0; /* Arredonda só as pontas de cima */
+    margin-top: -40px; /* O Pulo do gato: Sobe por cima da foto */
+    padding: 25px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5px;
+}
+
+.title-row h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #1a1a1a;
+    width: 70%; /* Para o texto não bater no preço */
+}
+
+.price-tag {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.price-tag span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #666;
+}
+
+.location-text {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+/* Tags (Reuniões, Avaliação) */
+.meta-tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tag-black {
+    background: #000;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Blocos de Texto */
+.section-block {
+    margin-bottom: 20px;
+}
+
+.section-block h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #000;
+}
+
+.text-desc {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Rodapé Fixo (Botão Alugar) */
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 15px 20px 25px 20px; 
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-sizing: border-box; 
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+}
+
+.bookmark-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-rent {
+    flex: 1; /* Ocupa todo o espaço restante */
+    background: #000;
+    color: white;
+    border: none;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}

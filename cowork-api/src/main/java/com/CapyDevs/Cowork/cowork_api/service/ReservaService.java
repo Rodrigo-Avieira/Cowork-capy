@@ -30,9 +30,12 @@ public class ReservaService {
         Reserva reserva = new Reserva();
         reserva.setLocatario(locatario);
         reserva.setEspaco(espaco);
-        reserva.setDataInicio(request.getDataInicio());
-        reserva.setDataFim(request.getDataFim());
-        reserva.setStatus("PENDENTE"); // Toda reserva começa como pendente
+
+        reserva.setDataReserva(request.getDataReserva());
+        reserva.setHoraInicio(request.getHoraInicio());
+        reserva.setHoraFim(request.getHoraFim());
+
+        reserva.setStatus("PENDENTE");
 
         return reservaRepository.save(reserva);
     }
