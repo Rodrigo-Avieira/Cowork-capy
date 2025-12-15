@@ -12,40 +12,38 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @Entity
-@Table(name = "espacos")
+@Table(name = "salas")
 @Data
 @EqualsAndHashCode(callSuper = false) // Para evitar problemas de recursão com relacionamentos
 public class Espaco {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_sala") // <--- No banco será id_sala
     private Long id;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "nome_sala", nullable = false) // <--- No banco será nome_sala
     private String nome;
 
-    @Column(length = 500) // Tamanho maior para caber links grandes
-    private String fotoUrl;
-
-    @Column(columnDefinition = "TEXT") // Permite textos longos
+    @Column(columnDefinition = "TEXT")
     private String descricao;
 
-    @Column(nullable = false)
-    private String endereco;
+    @Column(name = "preco_hora", nullable = false) // <--- No banco será preco_hora
+    private Double precoPorHora;
+
+    @Column(name = "localizacao", length = 100)
+    private String endereco; // No Java chama endereco, no banco localizacao
+
+    @Column(name = "status_sala")
+    private String statusSala;
 
     @Column(nullable = false)
-    private Double precoPorHora; // preco Por Hora
+    private Integer capacidade;
 
-    private Integer capacidadeMaxima;
+    @Column(length = 500)
+    private String fotoUrl;
 
-    // Relacionamento: Muitos espaços pertencem a um Proprietário (Usuario)
     @ManyToOne
-    @JoinColumn(name = "proprietario_id", nullable = false) // 'proprietario_id' será a FK
-    private Usuario proprietario;
-    
-    // Campos para localização (úteis para busca por proximidade)
-    private Double latitude;
-    private Double longitude;
-
-    // A lista de Comodidades, Fotos e Reservas virá em etapas posteriores.
+    @JoinColumn(name = "id_anfitriao") // FK para tabela usuarios
+    private Usuario proprietario; // No Java proprietario, no banco id_anfitriao
 }

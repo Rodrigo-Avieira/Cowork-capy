@@ -120,9 +120,10 @@
 }
 
 .card-image-container {
-    height: 160px; /* Aumentei um pouquinho */
+    height: 160px;
     width: 100%;
     overflow: hidden;
+    position: relative; 
 }
 
 .card-info {
@@ -139,4 +140,85 @@
     font-weight: 400;
     color: #666;
     margin-left: 2px;
+}
+
+/* --- Estilos para as Abas Novas --- */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #888;
+    background: #f9f9f9;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.reservas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+.reserva-card-horizontal {
+    display: flex;
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #f0f0f0;
+}
+
+.reserva-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.reserva-info {
+    flex: 1;
+}
+
+.reserva-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.reserva-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.status-badge {
+    display: inline-block;
+    margin-top: 5px;
+    background-color: #e8f5e9;
+    color: #2ecc71;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* src/pages/Home.css */
+.heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 10; /* Garante que fica por cima da foto */
 }

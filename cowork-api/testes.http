@@ -25,6 +25,19 @@ Content-Type: application/json
   "proprietarioId": 1
 }
 
+### 3.1 Criar um Espaço (Atualizado)
+POST http://localhost:8080/api/espacos
+Content-Type: application/json
+
+{
+  "nome": "Sala reunião pequena",
+  "descricao": "Espaço com internet fibra e café liberado",
+  "endereco": "Av. das Rosas, 105",
+  "precoPorHora": 25.0,
+  "capacidadeMaxima": 6,
+  "proprietarioId": 1
+}
+
 ### 4. Listar Espaços
 GET http://localhost:8080/api/espacos
 
@@ -33,9 +46,9 @@ POST http://localhost:8080/api/usuarios
 Content-Type: application/json
 
 {
-  "nome": "Maria Cliente",
-  "email": "maria@gmail.com",
-  "senha": "abc",
+  "nome": "Capy",
+  "email": "capy@cowork.com",
+  "senha": "123",
   "tipoPerfil": "LOCATARIO"
 }
 

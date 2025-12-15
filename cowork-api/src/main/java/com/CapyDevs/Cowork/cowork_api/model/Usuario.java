@@ -1,14 +1,13 @@
 package com.CapyDevs.Cowork.cowork_api.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+import java.util.Set;
+import java.util.HashSet;
 
 @Entity
 @Table(name = "usuarios")
@@ -19,19 +18,44 @@ public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_usuario") // Mapeia 'id' do Java para 'id_usuario' do banco
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 50)
     private String nome;
 
-    @Column(nullable = false, unique = true, length = 150)
+    // --- NOVOS CAMPOS (Do DER) ---
+    @Column(length = 50)
+    private String sobrenome;
+
+    @Column(length = 20)
+    private String telefone;
+
+    @Column(name = "data_cadastro")
+    private LocalDate dataCadastro = LocalDate.now();
+
+    // Juntamos Anfitrião e Cliente na mesma tabela (Estratégia Single Table)
+    @Column(name = "conta_bancaria", length = 20)
+    private String contaBancaria;
+
+    @Column(name = "nota_media_cliente")
+    private Double notaMediaCliente;
+    // -----------------------------
+
+    @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false)
-    private String senhaHash; // Armazenaremos a senha criptografada
+    @Column(nullable = false, name = "senha_hash", length = 50)
+    private String senha;
 
-    @Column(nullable = false, length = 50)
-    private String tipoPerfil; // Ex: "LOCATARIO", "PROPRIETARIO"
+    private String tipoPerfil; // Mantemos para controle interno
 
-    // Outros campos como 'telefone', 'dataCadastro', etc., podem ser adicionados depois.
+
+    @ManyToMany
+    @JoinTable(
+            name = "favoritos",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "id_sala")
+    )
+    private Set<Espaco> favoritos = new HashSet<>();
 }

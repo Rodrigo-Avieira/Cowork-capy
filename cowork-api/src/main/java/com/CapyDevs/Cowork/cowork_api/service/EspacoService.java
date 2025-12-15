@@ -2,9 +2,9 @@ package com.CapyDevs.Cowork.cowork_api.service;
 
 import com.CapyDevs.Cowork.cowork_api.controller.dto.EspacoRequest;
 import com.CapyDevs.Cowork.cowork_api.model.Espaco;
-import com.CapyDevs.Cowork.cowork_api.model.Usuario;
+import com.CapyDevs.Cowork.cowork_api.model.Usuario; // Importante
 import com.CapyDevs.Cowork.cowork_api.repository.EspacoRepository;
-import com.CapyDevs.Cowork.cowork_api.repository.UsuarioRepository;
+import com.CapyDevs.Cowork.cowork_api.repository.UsuarioRepository; // Importante
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,24 +17,28 @@ public class EspacoService {
     private EspacoRepository espacoRepository;
 
     @Autowired
-    private UsuarioRepository usuarioRepository;
+    private UsuarioRepository usuarioRepository; // Precisamos disso para achar o dono
 
     public Espaco criarEspaco(EspacoRequest request) {
-        // 1. Buscar o proprietário pelo ID
-        Usuario proprietario = usuarioRepository.findById(request.getProprietarioId())
-                .orElseThrow(() -> new RuntimeException("Proprietário não encontrado!"));
-
-        // 2. Converter o DTO para a Entidade
         Espaco espaco = new Espaco();
         espaco.setNome(request.getNome());
-        espaco.setFotoUrl(request.getFotoUrl());
         espaco.setDescricao(request.getDescricao());
-        espaco.setEndereco(request.getEndereco());
         espaco.setPrecoPorHora(request.getPrecoPorHora());
-        espaco.setCapacidadeMaxima(request.getCapacidadeMaxima());
-        espaco.setProprietario(proprietario);
+        espaco.setEndereco(request.getEndereco()); // O Model converte para 'localizacao' no banco
+        espaco.setCapacidade(request.getCapacidade());
+        espaco.setFotoUrl(request.getFotoUrl());
+        espaco.setStatusSala("DISPONIVEL"); // Valor padrão
 
-        // 3. Salvar no Banco
+        // Buscamos o usuário pelo ID que veio do front
+        if (request.getProprietarioId() != null) {
+            Usuario dono = usuarioRepository.findById(request.getProprietarioId())
+                    .orElseThrow(() -> new RuntimeException("Usuário proprietário não encontrado!"));
+
+            // Salvamos o OBJETO, não só o ID
+            espaco.setProprietario(dono);
+        }
+        // -------------------------
+
         return espacoRepository.save(espaco);
     }
 

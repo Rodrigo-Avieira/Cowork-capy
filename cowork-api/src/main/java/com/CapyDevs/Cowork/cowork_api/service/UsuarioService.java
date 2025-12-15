@@ -17,13 +17,15 @@ public class UsuarioService {
     public Usuario cadastrarUsuario(UsuarioRequest request) {
         Usuario usuario = new Usuario();
 
-        // Mapeando os dados do DTO para a Entidade
+        // Mapeando dados do DTO para a Entidade
         usuario.setNome(request.getNome());
         usuario.setEmail(request.getEmail());
         usuario.setTipoPerfil(request.getTipoPerfil());
 
-        // TODO: Futuramente, criptografar a senha aqui antes de setar!
-        usuario.setSenhaHash(request.getSenha());
+        // --- A CORREÇÃO ESTÁ AQUI ---
+        // Antes estava .setSenhaHash(), mas o correto é .setSenha()
+        usuario.setSenha(request.getSenha());
+        // ----------------------------
 
         return usuarioRepository.save(usuario);
     }

@@ -12,26 +12,29 @@ public class Reserva {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_reserva")
     private Long id;
 
-    // Quem está alugando?
+    @Column(name = "data_reserva", nullable = false)
+    private LocalDate dataReserva;
+
+    @Column(name = "hora_inicio", nullable = false)
+    private LocalTime horaInicio;
+
+    @Column(name = "hora_fim", nullable = false)
+    private LocalTime horaFim;
+
+    @Column(name = "status_reserva")
+    private String status;
+
+    @Column(name = "valor_total")
+    private Double valorTotal; // Esse campo não tinha, achei bom add pra mapearmos o total
+
     @ManyToOne
-    @JoinColumn(name = "locatario_id", nullable = false)
+    @JoinColumn(name = "id_usuario") // Cliente
     private Usuario locatario;
 
-    // Qual espaço está sendo alugado?
     @ManyToOne
-    @JoinColumn(name = "espaco_id", nullable = false)
+    @JoinColumn(name = "id_sala") // Referencia a tabela Salas
     private Espaco espaco;
-
-    @Column(nullable = false)
-    private LocalDate dataReserva; // O dia específico
-
-    @Column(nullable = false)
-    private LocalTime horaInicio; // Ex: 14:00
-
-    @Column(nullable = false)
-    private LocalTime horaFim;    // Ex: 16:00
-
-    private String status; // Ex: "PENDENTE", "CONFIRMADA", "CANCELADA"
 }
