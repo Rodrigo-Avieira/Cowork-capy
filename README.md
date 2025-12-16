@@ -112,7 +112,7 @@ Abra um **NOVO terminal** (mantenha o backend rodando) e navegue até a pasta `f
 
 ```bash
 cd frontend
-``
+```
 # Instala as dependências (apenas na primeira vez)
 npm install
 
