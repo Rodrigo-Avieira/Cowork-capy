@@ -1,140 +1,128 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Upload, DollarSign, Users, MapPin } from 'lucide-react';
 import api from '../services/api';
-import './Login.css'; // Reaproveitando o CSS do Login para ficar bonito
+import Navbar from '../components/Navbar';
+import './NewSpace.css'; // Vamos criar/atualizar esse CSS
 
 function NewSpace() {
   const navigate = useNavigate();
   
-  // Pegamos o usuário logado para saber quem é o dono
+  // Pega usuário logado
   const userString = localStorage.getItem('user');
   const usuarioLogado = JSON.parse(userString || '{}');
 
   const [formData, setFormData] = useState({
-  nome: '',
-  descricao: '',
-  endereco: '',
-  precoPorHora: '',
-  capacidadeMaxima: '',
-  fotoUrl: '' // <--- NOVO
-});
+    nome: '',
+    descricao: '',
+    precoPorHora: '',
+    endereco: '',
+    capacidade: '',
+    fotoUrl: ''
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!usuarioLogado.id) {
-        alert("Você precisa estar logado!");
-        navigate('/');
+        alert("Erro: Você precisa estar logado para anunciar.");
         return;
     }
 
-    try {
-        // Envia para o Java (POST /api/espacos)
-        await api.post('/espacos', {
-            ...formData,
-            proprietarioId: usuarioLogado.id // O ID real do dono!
-        });
+    // Monta o objeto que o Java espera (EspacoRequest)
+    const payload = {
+        ...formData,
+        proprietarioId: usuarioLogado.id, // OBRIGATÓRIO agora
+        precoPorHora: parseFloat(formData.precoPorHora), // Garante que é número
+        capacidade: parseInt(formData.capacidade) // Garante que é número
+    };
 
-        alert("Espaço cadastrado com sucesso!");
-        navigate('/home'); // Volta pra Home para ver o novo espaço
+    try {
+        await api.post('/espacos', payload);
+        alert("Espaço anunciado com sucesso! 🎉");
+        navigate('/home');
     } catch (error) {
-        console.error(error);
-        alert("Erro ao cadastrar espaço.");
+        console.error("Erro ao criar espaço:", error);
+        alert("Erro ao criar anúncio. Verifique os dados.");
     }
   };
 
   return (
-    <div className="container">
-      <div className="login-card" style={{marginTop: '20px', marginBottom: '80px'}}>
+    <div className="new-space-container">
+      <div className="header-simple">
+        <ChevronLeft size={24} onClick={() => navigate(-1)} style={{cursor: 'pointer'}} />
+        <h1>Anunciar Sala</h1>
+      </div>
+
+      <form onSubmit={handleSubmit} className="form-scroll">
         
-        <div style={{display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px'}}>
-            <ChevronLeft style={{cursor:'pointer'}} onClick={() => navigate(-1)}/>
-            <h2 style={{margin: 0}}>Anunciar Espaço</h2>
+        {/* Input de Nome */}
+        <div className="input-group">
+            <label>Nome do Espaço</label>
+            <input name="nome" value={formData.nome} onChange={handleChange} placeholder="Ex: Sala de Reunião Alpha" required />
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Nome do Espaço</label>
-            <input 
-              className="input-field" 
-              placeholder="Ex: Sala de Reunião Premium"
-              value={formData.nome}
-              onChange={e => setFormData({...formData, nome: e.target.value})}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label>URL da Foto (Opcional)</label>
-            <input 
-                className="input-field" 
-                placeholder="Cole aqui o link da imagem (https://...)"
-                value={formData.fotoUrl}
-                onChange={e => setFormData({...formData, fotoUrl: e.target.value})}
-            />
-            {/* Previewzinho para ele ver se o link funciona */}
-            {formData.fotoUrl && (
-                <img 
-                    src={formData.fotoUrl} 
-                    alt="Preview" 
-                    style={{width: '100%', height: '150px', objectFit: 'cover', marginTop: '10px', borderRadius: '8px'}} 
-                    onError={(e) => e.target.style.display = 'none'} // Esconde se o link for quebrado
-                />
-            )}
+        {/* Input de URL da Foto (Simplificado pro MVP) */}
+        <div className="input-group">
+            <label>URL da Foto (Cole um link de imagem)</label>
+            <div className="input-with-icon">
+                <Upload size={20} color="#666"/>
+                <input name="fotoUrl" value={formData.fotoUrl} onChange={handleChange} placeholder="https://..." />
+            </div>
+        </div>
+
+        {/* Preço e Capacidade na mesma linha */}
+        <div className="row-inputs">
+            <div className="input-group">
+                <label>Preço / Hora</label>
+                <div className="input-with-icon">
+                    <DollarSign size={20} color="#666"/>
+                    <input name="precoPorHora" type="number" value={formData.precoPorHora} onChange={handleChange} placeholder="0.00" required />
+                </div>
             </div>
 
-          <div className="form-group">
+            <div className="input-group">
+                <label>Capacidade</label>
+                <div className="input-with-icon">
+                    <Users size={20} color="#666"/>
+                    <input name="capacidade" type="number" value={formData.capacidade} onChange={handleChange} placeholder="Pessoas" required />
+                </div>
+            </div>
+        </div>
+
+        {/* Endereço */}
+        <div className="input-group">
+            <label>Localização</label>
+            <div className="input-with-icon">
+                <MapPin size={20} color="#666"/>
+                <input name="endereco" value={formData.endereco} onChange={handleChange} placeholder="Endereço completo" required />
+            </div>
+        </div>
+
+        {/* Descrição */}
+        <div className="input-group">
             <label>Descrição</label>
             <textarea 
-              className="input-field" 
-              placeholder="Descreva o local..."
-              rows="3"
-              value={formData.descricao}
-              onChange={e => setFormData({...formData, descricao: e.target.value})}
+                name="descricao" 
+                value={formData.descricao} 
+                onChange={handleChange} 
+                placeholder="Descreva as comodidades (Wifi, Ar condicionado...)" 
+                rows="4"
             />
-          </div>
+        </div>
 
-          <div className="form-group">
-            <label>Endereço</label>
-            <input 
-              className="input-field" 
-              placeholder="Rua, Número, Bairro"
-              value={formData.endereco}
-              onChange={e => setFormData({...formData, endereco: e.target.value})}
-              required
-            />
-          </div>
+        <div className="fixed-footer">
+            <button type="submit" className="btn-rent">
+                Publicar Anúncio
+            </button>
+        </div>
 
-          <div style={{display: 'flex', gap: '15px'}}>
-            <div className="form-group" style={{flex: 1}}>
-                <label>Preço/Hora (R$)</label>
-                <input 
-                  type="number"
-                  className="input-field" 
-                  placeholder="50.00"
-                  value={formData.precoPorHora}
-                  onChange={e => setFormData({...formData, precoPorHora: e.target.value})}
-                  required
-                />
-            </div>
-            <div className="form-group" style={{flex: 1}}>
-                <label>Capacidade</label>
-                <input 
-                  type="number"
-                  className="input-field" 
-                  placeholder="10"
-                  value={formData.capacidadeMaxima}
-                  onChange={e => setFormData({...formData, capacidadeMaxima: e.target.value})}
-                  required
-                />
-            </div>
-          </div>
-
-          <button type="submit" className="btn-black">
-            Publicar Anúncio
-          </button>
-        </form>
-      </div>
+      </form>
+      <Navbar />
     </div>
   );
 }

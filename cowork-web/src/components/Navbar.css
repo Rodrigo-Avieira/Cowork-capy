@@ -1,25 +1,41 @@
-.bottom-navbar {
+.navbar {
+    /* O SEGREDO DO HORIZONTAL ESTÁ AQUI: */
+    display: flex; 
+    justify-content: space-around; /* Espalha os ícones igualmente */
+    align-items: center;
+    
+    /* Fixa lá embaixo */
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
     height: 70px;
     background-color: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    border-top: 1px solid #f0f0f0;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-    z-index: 1000;
+    border-top: 1px solid #eee;
+    z-index: 1000; /* Garante que fica por cima de tudo */
+    padding-bottom: env(safe-area-inset-bottom); /* Pra iPhone não cortar */
 }
 
 .nav-item {
-    color: #999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: #aaa; /* Cor do ícone desativado */
     cursor: pointer;
-    padding: 10px;
-    transition: color 0.2s;
+    transition: all 0.2s ease;
 }
 
+/* Quando estiver ativo (selecionado) */
 .nav-item.active {
-    color: #000; /* Ícone ativo fica preto */
+    color: black;
+    background-color: #f5f5f5;
+    transform: translateY(-2px); /* Um charminho subindo o ícone */
+}
+
+/* Efeito ao clicar */
+.nav-item:active {
+    transform: scale(0.9);
 }

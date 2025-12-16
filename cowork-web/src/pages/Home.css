@@ -222,3 +222,7 @@
     cursor: pointer;
     z-index: 10; /* Garante que fica por cima da foto */
 }
+
+.cards-list, .reservas-list {
+    padding-bottom: 150px !important; /* Espaço extra forçado */
+}

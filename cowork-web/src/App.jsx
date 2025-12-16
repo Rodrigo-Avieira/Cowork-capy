@@ -7,6 +7,9 @@ import Booking from './pages/Booking';
 import Payment from './pages/Payment';
 import Success from './pages/Success';
 import NewSpace from './pages/NewSpace';
+import Profile from './pages/Profile';
+import MyReservations from './pages/MyReservation';
+import Favorites from './pages/Favorites';
 
 function App() {
   return (
@@ -21,6 +24,10 @@ function App() {
         <Route path="/payment" element={<Payment />} />
         <Route path="/success" element={<Success />} />
         <Route path="/new-space" element={<NewSpace />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/reservas" element={<MyReservations />} />
+        <Route path="/historico" element={<History />} />
+        <Route path="/favoritos" element={<Favorites />} />
       </Routes>
     </Router>
   );

@@ -1,0 +1,91 @@
+.favorites-container {
+    padding: 20px;
+    padding-bottom: 90px; /* Espaço para a Navbar fixa */
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.header-simple {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header-simple h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Grid Responsivo: Adapta de 1 coluna (celular) para várias (PC) */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+.card-favorito {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    position: relative;
+}
+
+.card-favorito:active {
+    transform: scale(0.98);
+}
+
+.card-favorito img {
+    width: 100%;
+    height: 120px; /* Altura fixa para ficar uniforme */
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 12px;
+}
+
+.card-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Corta texto longo com ... */
+}
+
+.card-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Posiciona o coração flutuando no canto da imagem */
+.card-favorito .lucide-heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card-favorito .lucide-heart:hover {
+    transform: scale(1.1); 
+}
+
+/* Estado Vazio */
+.favorites-grid p {
+    grid-column: 1 / -1; /* Ocupa a largura toda */
+    text-align: center;
+    color: #888;
+    margin-top: 40px;
+}
