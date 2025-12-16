@@ -1,10 +1,16 @@
 # CoworkCapy - Plataforma de Reserva de Espaços
 
-![Status do Projeto](https://img.shields.io/badge/STATUS-MVP_FINALIZADO-green)
-![Java](https://img.shields.io/badge/Java-17%2B-orange)
-![Spring Boot](https://img.shields.io/badge/Spring-Boot-3-brightgreen)
-![React](https://img.shields.io/badge/React-18-blue)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-blue)
+<div align="center">
+
+![Status](https://img.shields.io/badge/STATUS-MVP_FINALIZADO-green?style=for-the-badge)
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+
+</div>
 
 ## Sobre o Projeto
 
