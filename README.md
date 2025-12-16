@@ -82,7 +82,7 @@ Siga o passo a passo abaixo para configurar o ambiente localmente.
 ```bash
 git clone [https://gitlab.com/seu-usuario/cowork-capy.git](https://gitlab.com/seu-usuario/cowork-capy.git)
 cd cowork-capy
-
+```
 ### 2. Configurar o Banco de Dados
 
 Crie um banco de dados vazio no seu PostgreSQL (pgAdmin ou terminal):
@@ -97,7 +97,7 @@ Abra um terminal na pasta raiz do projeto e navegue até a pasta `backend` (ou `
 
 ```bash
 cd backend
-
+```
 # Limpa builds antigos e instala dependências
 mvn clean install
 
@@ -112,7 +112,7 @@ Abra um **NOVO terminal** (mantenha o backend rodando) e navegue até a pasta `f
 
 ```bash
 cd frontend
-
+``
 # Instala as dependências (apenas na primeira vez)
 npm install
 
