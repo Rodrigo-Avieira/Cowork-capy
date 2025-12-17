@@ -53,9 +53,13 @@ public class Usuario {
 
     @ManyToMany
     @JoinTable(
-            name = "favoritos",
-            joinColumns = @JoinColumn(name = "id_usuario"),
-            inverseJoinColumns = @JoinColumn(name = "id_sala")
+            name = "usuario_favoritos",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "espaco_id")
     )
     private Set<Espaco> favoritos = new HashSet<>();
+
+    // Getter e Setter para favoritos
+    public Set<Espaco> getFavoritos() { return favoritos; }
+    public void setFavoritos(Set<Espaco> favoritos) { this.favoritos = favoritos; }
 }

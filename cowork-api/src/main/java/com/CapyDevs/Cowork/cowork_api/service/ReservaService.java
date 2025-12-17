@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Duration; // Importante para o calculo de horas
+import java.util.List;
 
 @Service
 public class ReservaService {
@@ -26,7 +27,6 @@ public class ReservaService {
 
     public Reserva criarReserva(ReservaRequest request) {
         // 1. Converter Strings para Data/Hora
-        // AGORA VAI FUNCIONAR pois mudamos o DTO para String
         LocalDate data = LocalDate.parse(request.getDataReserva());
         LocalTime inicio = LocalTime.parse(request.getHoraInicio());
         LocalTime fim = LocalTime.parse(request.getHoraFim());
@@ -54,5 +54,10 @@ public class ReservaService {
         reserva.setValorTotal(valorTotal);
 
         return reservaRepository.save(reserva);
+
+
+    }
+    public List<Reserva> listarReservasPorUsuario(Long usuarioId) {
+        return reservaRepository.findByLocatarioId(usuarioId);
     }
 }

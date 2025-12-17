@@ -1,64 +1,190 @@
-### 1. Criar um Usuário (Proprietário)
-POST http://localhost:8080/api/usuarios
+@host = http://localhost:8080
+
+### ---------------------------------------------------
+### 1. CRIAR USUÁRIOS (CLIENTE E ANFITRIÃO)
+### ---------------------------------------------------
+
+### 1.1 Criar Usuário CLIENTE (Quem vai alugar)
+POST {{host}}/usuarios/register
 Content-Type: application/json
 
 {
   "nome": "Rodrigo",
-  "email": "rodrigo@cowork.com",
+  "sobrenome": "Vieira",
+  "email": "rodrigo.cliente@email.com",
   "senha": "123",
-  "tipoPerfil": "PROPRIETARIO"
+  "telefone": "(21) 99999-8888",
+  "tipoPerfil": "CLIENTE"
 }
 
-### 2. Listar Usuários (Para ver qual ID foi gerado - deve ser o ID 1)
-GET http://localhost:8080/api/usuarios
-
-### 3. Criar um Espaço (Atualizado)
-POST http://localhost:8080/api/espacos
+### 1.2 Criar Usuário ANFITRIÃO (Quem vai anunciar)
+POST {{host}}/usuarios/register
 Content-Type: application/json
 
 {
-  "nome": "Coworking Tech Centro",
-  "descricao": "Espaço com internet fibra e café liberado",
-  "endereco": "Av. Central, 100",
-  "precoPorHora": 50.0,
-  "capacidadeMaxima": 10,
-  "proprietarioId": 1
-}
-
-### 3.1 Criar um Espaço (Atualizado)
-POST http://localhost:8080/api/espacos
-Content-Type: application/json
-
-{
-  "nome": "Sala reunião pequena",
-  "descricao": "Espaço com internet fibra e café liberado",
-  "endereco": "Av. das Rosas, 105",
-  "precoPorHora": 25.0,
-  "capacidadeMaxima": 6,
-  "proprietarioId": 1
-}
-
-### 4. Listar Espaços
-GET http://localhost:8080/api/espacos
-
-### 5. Criar Usuário Locatário (Cliente)
-POST http://localhost:8080/api/usuarios
-Content-Type: application/json
-
-{
-  "nome": "Capy",
-  "email": "capy@cowork.com",
+  "nome": "João",
+  "sobrenome": "Silva",
+  "email": "joao.dono@email.com",
   "senha": "123",
-  "tipoPerfil": "LOCATARIO"
+  "telefone": "(11) 97777-6666",
+  "tipoPerfil": "ANFITRIAO"
 }
 
-### 6. Fazer uma Reserva (Maria ID 2 reservando Espaço ID 1)
-POST http://localhost:8080/api/reservas
+### ---------------------------------------------------
+### 2. TESTE DE ATUALIZAÇÃO DE PERFIL (PUT)
+### ---------------------------------------------------
+
+### 2.1 Atualizar Perfil do Rodrigo (ID 1)
+# Vamos adicionar um sobrenome composto e mudar o telefone
+PUT {{host}}/usuarios/1
 Content-Type: application/json
 
 {
-  "locatarioId": 2,
+  "senha": "123456"
+}
+
+### ---------------------------------------------------
+### 3. CRIAR ESPAÇOS (SALAS)
+### ---------------------------------------------------
+
+### 3.1 Criar uma Sala de Reunião (Dono: ID 2 - João)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Sala Executiva Premium",
+  "descricao": "Sala com vista para o mar, ar condicionado e café expresso ilimitado.",
+  "precoPorHora": 85.00,
+  "capacidade": 10,
+  "endereco": "Av. Paulista, 1000 - SP",
+  "fotoUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+  "proprietarioId": 2
+}
+
+### 3.2 Criar um Auditório (Dono: ID 2 - João)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Auditório Tech",
+  "descricao": "Espaço amplo para workshops e palestras com projetor 4K.",
+  "precoPorHora": 250.00,
+  "capacidade": 50,
+  "endereco": "Rua da Tecnologia, 500 - RJ",
+  "fotoUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+  "proprietarioId": 2
+}
+
+### ---------------------------------------------------
+### 4. RESERVAS E FAVORITOS
+### ---------------------------------------------------
+
+### 4.1 Rodrigo (ID 1) Reserva a Sala Executiva (ID 1)
+POST {{host}}/reservas
+Content-Type: application/json
+
+{
+  "locatarioId": 1,
   "espacoId": 1,
-  "dataInicio": "2025-12-10",
-  "dataFim": "2025-12-15"
+  "dataReserva": "2025-12-20",
+  "horaInicio": "14:00",
+  "horaFim": "16:00"
 }
+
+### 4.2 Rodrigo (ID 1) Favorita o Auditório (ID 2)
+POST {{host}}/usuarios/1/favoritos/2
+Content-Type: application/json
+
+### 4.3 Listar Favoritos do Rodrigo
+GET {{host}}/usuarios/1/favoritos
+
+### 4.4 Listar Minhas Reservas (Rodrigo)
+GET {{host}}/reservas/locatario/1
+
+### 5.1 Tentar logar com o Rodrigo
+POST {{host}}/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "rodrigo.cliente@email.com",
+  "senha": "123456"
+}
+
+### 6.1 Atualizar foto do Auditório (ID 2) para um link que funciona
+PUT {{host}}/espacos/4
+Content-Type: application/json
+
+{
+  "nome": "Auditório Tech",
+  "descricao": "Espaço amplo para workshops e palestras com projetor 4K.",
+  "precoPorHora": 250.00,
+  "capacidade": 50,
+  "endereco": "Rua da Tecnologia, 500 - RJ",
+  "proprietarioId": 2,
+  "fotoUrl": "https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop"
+}
+
+### 7. POPULAR BANCO (Mais Salas)
+### ---------------------------------------------------
+
+### 7.1 Sala Criativa (Colorida)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Estúdio Criativo Colors",
+  "descricao": "Ambiente perfeito para brainstorming e design. Paredes rabiscáveis e pufs.",
+  "precoPorHora": 60.00,
+  "capacidade": 8,
+  "endereco": "Rua da Inovação, 123 - RJ",
+  "proprietarioId": 2,
+  "fotoUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+}
+
+### 7.2 Escritório Privado (Foco Total)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Office Box Individual",
+  "descricao": "Cabine acústica para foco total. Monitor 27 pol e cadeira ergonômica.",
+  "precoPorHora": 35.00,
+  "capacidade": 1,
+  "endereco": "Av. Central, 500 - Sala 101 - RJ",
+  "proprietarioId": 2,
+  "fotoUrl": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
+}
+
+### 7.3 Sala de Reunião Executiva (Vidro)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Sala Boardroom Glass",
+  "descricao": "Sala de vidro com vista para a cidade. Mesa de mármore e TV 60 polegadas.",
+  "precoPorHora": 120.00,
+  "capacidade": 12,
+  "endereco": "Av. Paulista, 2000 - SP",
+  "proprietarioId": 2,
+  "fotoUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+}
+
+### 7.4 Espaço Café & Cowork (Aberto)
+POST {{host}}/espacos
+Content-Type: application/json
+
+{
+  "nome": "Open Space Café",
+  "descricao": "Mesa compartilhada em ambiente descontraído com café liberado.",
+  "precoPorHora": 20.00,
+  "capacidade": 30,
+  "endereco": "Rua das Flores, 55 - RJ",
+  "proprietarioId": 2,
+  "fotoUrl": "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=800&q=80"
+}
+
+### 8. DELETAR Espaço com Foto Quebrada (ID 2)
+DELETE {{host}}/espacos/7
+
+### LISTAR TUDO (Para caçar o ID)
+GET {{host}}/espacos

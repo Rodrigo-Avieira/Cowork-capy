@@ -21,9 +21,10 @@ public class UsuarioService {
         usuario.setNome(request.getNome());
         usuario.setEmail(request.getEmail());
         usuario.setTipoPerfil(request.getTipoPerfil());
+        usuario.setSobrenome(request.getSobrenome());
+        usuario.setTelefone(request.getTelefone());
 
-        // --- A CORREÇÃO ESTÁ AQUI ---
-        // Antes estava .setSenhaHash(), mas o correto é .setSenha()
+
         usuario.setSenha(request.getSenha());
         // ----------------------------
 
@@ -32,5 +33,26 @@ public class UsuarioService {
 
     public List<Usuario> listarTodos() {
         return usuarioRepository.findAll();
+    }
+
+    // Método para ATUALIZAR dados
+    public Usuario atualizarUsuario(Long id, UsuarioRequest request) {
+        Usuario usuarioExistente = usuarioRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+        // Atualiza só o que veio preenchido
+        if (request.getNome() != null) usuarioExistente.setNome(request.getNome());
+        if (request.getEmail() != null) usuarioExistente.setEmail(request.getEmail());
+
+        // Novos campos (Lombok cria os getters automaticamente se a classe Usuario estiver com @Data)
+        if (request.getSobrenome() != null) usuarioExistente.setSobrenome(request.getSobrenome());
+        if (request.getTelefone() != null) usuarioExistente.setTelefone(request.getTelefone());
+
+        // Se mandou senha nova, troca. Se não, mantém a antiga.
+        if (request.getSenha() != null && !request.getSenha().isEmpty()) {
+            usuarioExistente.setSenha(request.getSenha());
+        }
+
+        return usuarioRepository.save(usuarioExistente);
     }
 }

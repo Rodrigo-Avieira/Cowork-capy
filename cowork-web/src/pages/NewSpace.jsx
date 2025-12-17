@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Upload, DollarSign, Users, MapPin } from 'lucide-react';
 import api from '../services/api';
 import Navbar from '../components/Navbar';
-import './NewSpace.css'; // Vamos criar/atualizar esse CSS
+import './NewSpace.css';
 
 function NewSpace() {
   const navigate = useNavigate();
@@ -21,8 +21,16 @@ function NewSpace() {
     fotoUrl: ''
   });
 
+  // NOVO: Estado para controlar se a imagem deu erro ao carregar
+  const [imageError, setImageError] = useState(false);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    
+    // NOVO: Se mudou a URL, reseta o erro para tentar carregar de novo
+    if (e.target.name === 'fotoUrl') {
+      setImageError(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -36,9 +44,9 @@ function NewSpace() {
     // Monta o objeto que o Java espera (EspacoRequest)
     const payload = {
         ...formData,
-        proprietarioId: usuarioLogado.id, // OBRIGATÓRIO agora
-        precoPorHora: parseFloat(formData.precoPorHora), // Garante que é número
-        capacidade: parseInt(formData.capacidade) // Garante que é número
+        proprietarioId: usuarioLogado.id,
+        precoPorHora: parseFloat(formData.precoPorHora),
+        capacidade: parseInt(formData.capacidade)
     };
 
     try {
@@ -66,13 +74,35 @@ function NewSpace() {
             <input name="nome" value={formData.nome} onChange={handleChange} placeholder="Ex: Sala de Reunião Alpha" required />
         </div>
 
-        {/* Input de URL da Foto (Simplificado pro MVP) */}
+        {/* Input de URL da Foto com Prévia Dinâmica */}
         <div className="input-group">
             <label>URL da Foto (Cole um link de imagem)</label>
             <div className="input-with-icon">
                 <Upload size={20} color="#666"/>
-                <input name="fotoUrl" value={formData.fotoUrl} onChange={handleChange} placeholder="https://..." />
+                <input 
+                    name="fotoUrl" 
+                    value={formData.fotoUrl} 
+                    onChange={handleChange} 
+                    placeholder="https://..." 
+                />
             </div>
+
+            {/* --- PRÉVIA DA IMAGEM CORRIGIDA --- */}
+            {/* Só mostra se tiver URL E se a imagem tiver carregado sem erros */}
+            {formData.fotoUrl && !imageError && (
+                <div style={{marginTop: '15px', borderRadius: '12px', overflow: 'hidden', border: '1px solid #eee'}}>
+                    <img 
+                        src={formData.fotoUrl} 
+                        alt="Prévia" 
+                        style={{width: '80%', height: '400px', objectFit: 'scale-down', display: 'block'}}
+                        // Se der erro, atualiza o estado para esconder tudo
+                        onError={() => setImageError(true)} 
+                    />
+                    <p style={{fontSize: '0.8rem', color: '#666', textAlign: 'center', padding: '5px', background: '#f0f0f0', margin: 0}}>
+                        Prévia da Imagem
+                    </p>
+                </div>
+            )}
         </div>
 
         {/* Preço e Capacidade na mesma linha */}

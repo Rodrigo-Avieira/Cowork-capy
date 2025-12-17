@@ -10,10 +10,10 @@ import com.CapyDevs.Cowork.cowork_api.model.Espaco;
 @Repository
 public interface EspacoRepository extends JpaRepository<Espaco, Long> {
 
-    // Método customizado para buscar espaços por nome
+    // metodo para buscar espaço por nome
     List<Espaco> findByNomeContainingIgnoreCase(String nome);
     
-    // Método customizado para buscar espaços que pertençam a um Proprietário (Usuario) específico
+    //metodo para buscar espaço pelo id do proprietario
     List<Espaco> findByProprietarioId(Long proprietarioId);
 
 }
