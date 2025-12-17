@@ -1,42 +1,75 @@
-# 🏢 [Cowork - Sistema de Gerenciamento de salas]
+# CoworkCapy - Plataforma de Reserva de Espaços
 
-![Status do Projeto](https://img.shields.io/badge/STATUS-EM_DESENVOLVIMENTO-yellow)
-![Java](https://img.shields.io/badge/Java-17%2B-orange)
-![Spring Boot](https://img.shields.io/badge/Spring-Boot-green)
-![React](https://img.shields.io/badge/React-18-blue)
+<div align="center">
+
+![Status](https://img.shields.io/badge/STATUS-MVP_FINALIZADO-green?style=for-the-badge)
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+
+</div>
 
 ## Sobre o Projeto
 
-O **[Cowork - Sistema de Gerenciamento de salas]** é uma aplicação web desenvolvida para gerenciar o aluguel e reserva de espaços de coworking. O sistema funciona como um "Airbnb de escritórios", permitindo que usuários encontrem mesas, salas de reunião e escritórios privativos.
+O **CoworkCapy** é uma aplicação web desenvolvida para gerenciar o aluguel e reserva de espaços de coworking. O sistema funciona como um "Airbnb de escritórios", conectando profissionais que buscam mesas ou salas de reunião com anfitriões que desejam rentabilizar seus espaços ociosos.
 
-Este projeto está sendo desenvolvido como parte da disciplina de **[Desenvolvimento de Software 1]** da **[Jala University]**.
+Este projeto foi desenvolvido como MVP (Produto Mínimo Viável) para a disciplina de **Desenvolvimento de Software** da **Jala University**.
+
+---
+
+## Funcionalidades
+
+O sistema conta com fluxos completos para dois perfis de usuários (Cliente e Anfitrião):
+
+### Usuários & Autenticação
+* **Login Seguro:** Autenticação de usuários cadastrados.
+* **Gestão de Sessão:** Persistência de login (o usuário não precisa logar toda vez que atualiza a página).
+
+### Explorar & Reservar (Cliente)
+* **Catálogo Visual:** Listagem de espaços com fotos, preços por hora e capacidade.
+* **Busca Inteligente:** Filtro em tempo real por **Nome da Sala** ou **Cidade/Endereço**.
+* **Detalhes do Espaço:** Visualização completa das comodidades e localização.
+* **Favoritos (Wishlist):** Possibilidade de salvar/desfavoritar espaços preferidos.
+
+### Gestão de Reservas
+* **Agendamento:** Reserva de salas por data e horário específico.
+* **Dashboard:** Visualização clara das **Próximas Reservas** (Confirmadas).
+* **Histórico:** Aba separada para reservas passadas (já concluídas).
+* **Cancelamento:** Funcionalidade para cancelar agendamentos futuros.
+
+### Área do Anfitrião (Proprietário)
+* **Anunciar Sala:** Formulário para cadastro de novos espaços com URL de foto, descrição, preço e capacidade.
 
 ---
 
 ## Tecnologias Utilizadas
 
-### Backend
-* **Java 17+**
-* **Spring Boot** (Web, Data JPA, Validation)
+### Backend (API REST)
+* **Java 17**
+* **Spring Boot 3** (Web, Data JPA, Validation)
 * **Maven** (Gerenciamento de dependências)
-* **Banco de Dados:** [PostgreSQL/MySQL]
-* **Hibernate:** Para ORM
+* **PostgreSQL** (Banco de Dados Relacional)
+* **Hibernate** (ORM)
 
-### Frontend
-* **React.js**
-* **Vite** (Build tool)
-* **Axios** (Integração com API)
-* **CSS/Styled Components**
+### Frontend (SPA)
+* **React.js** (Vite)
+* **Axios** (Comunicação HTTP com API)
+* **React Router DOM** (Navegação entre páginas)
+* **CSS Modules** (Estilização moderna e responsiva)
 
 ---
 
 ## Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado em sua máquina:
-* [Java JDK 17 ou superior](https://www.oracle.com/java/technologies/downloads/)
-* [Node.js](https://nodejs.org/) (versão 18 ou superior)
-* [Git](https://git-scm.com/)
-* Um banco de dados [PostgreSQL/MySQL] instalado e rodando.
+
+* **[Java JDK 17 ou superior](https://www.oracle.com/java/technologies/downloads/)**
+* **[Node.js](https://nodejs.org/)** (versão 18 ou superior)
+* **[Git](https://git-scm.com/)**
+* **[PostgreSQL](https://www.postgresql.org/download/)** instalado e rodando.
 
 ---
 
@@ -47,44 +80,49 @@ Siga o passo a passo abaixo para configurar o ambiente localmente.
 ### 1. Clonar o Repositório
 
 ```bash
-git clone git@gitlab.com:capydevs/rentapp.git
-cd [NOME_DA_PASTA_DO_PROJETO]
+git clone [https://gitlab.com/seu-usuario/cowork-capy.git](https://gitlab.com/seu-usuario/cowork-capy.git)
+cd cowork-capy
+```
 ### 2. Configurar o Banco de Dados
-Antes de rodar o código, crie um banco de dados vazio no seu gerenciador (PostgreSQL/MySQL).
 
-* **Nome do Banco:** `cowork_db` (ou o nome que estiver no seu `application.properties`)
+Crie um banco de dados vazio no seu PostgreSQL (pgAdmin ou terminal):
 
-> ⚠️ **Atenção:** O projeto está configurado como `create`. Isso significa que **toda vez que você reiniciar o Backend, as tabelas serão apagadas e recriadas do zero**.
+* **Nome do Banco:** `cowork_db`
+
+> **Atenção:** O projeto está configurado por padrão como `update`, (para testes pode mudar para `create`). Isso significa que **toda vez que você reiniciar o Backend, as tabelas serão recriadas limpas**.
+
+### 3. Rodando o Backend (API)
+
+Abra um terminal na pasta raiz do projeto e navegue até a pasta `backend` (ou `cowork-api`):
+
+```bash
+cd backend
+```
+# Limpa builds antigos e instala dependências
+mvn clean install
+
+# Inicia o servidor Spring Boot
+mvn spring-boot:run
+
+Se der certo, o servidor iniciará na porta `http://localhost:8080`.
+
+### 4. Rodando o Frontend (Interface)
+
+Abra um **NOVO terminal** (mantenha o backend rodando) e navegue até a pasta `frontend`:
+
+```bash
+cd frontend
+```
+# Instala as dependências (apenas na primeira vez)
+npm install
+
+# Inicia o servidor de desenvolvimento
+npm run dev
+
+O terminal mostrará um link (geralmente `http://localhost:5173`). Clique para abrir no navegador.
 
 ---
 
-### 3. Rodando o Backend (API)
-Abra o terminal na pasta raiz do projeto.
+## Desenvolvedores
 
-1. Navegue até a pasta do backend:
-   ```bash
-   cd backend
-2. Instale as dependências e compile o projeto:
-    ```bash
-    mvn clean install
-3. Execute a aplicação:
-    ```bash
-    mvn spring-boot:run
-    ou dê run direto na IDE
-Se der certo, você verá a mensagem "Started Application" e o servidor estará rodando em: http://localhost:8080
-
-4. Rodando o Frontend (Interface)
-Abra um NOVO terminal na pasta raiz do projeto (não feche o do backend).
-
-Navegue até a pasta do frontend:
-    ```bash
-    cd frontend
-
-Instale as dependências do Node (necessário apenas na primeira vez):
-    ```bash
-    npm install
-
-Execute o servidor de desenvolvimento:
-    ```bash
-    npm run dev 
-O terminal mostrará um link (geralmente http://localhost:5173). Clique nele (ou segure Ctrl + Clique) para abrir o site no navegador.
+Projeto desenvolvido por **Acsa Gomes** / **Beatriz Bernini** / **Maycon Rodrigues**/ **Robson Carrilho** / **Rodrigo Vieira**.
